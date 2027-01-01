@@ -13,12 +13,15 @@ st.write(
     "This app uses the trained model saved in `models/best_model.pkl`."
 )
 
-# Ensure model exists
-if not MODEL_PATH.exists():
-    with st.spinner("Training model for the first time..."):
-        artifact = train(show_plots=False, data_path=DATA_PATH)
-else:
-    artifact = joblib.load(MODEL_PATH)
+@st.cache_resource(show_spinner=False)
+def load_artifact():
+    if not MODEL_PATH.exists():
+        return train(show_plots=False, data_path=DATA_PATH)
+    return joblib.load(MODEL_PATH)
+
+# Ensure model exists / load it
+with st.spinner("Loading model..."):
+    artifact = load_artifact()
 
 model = artifact["model"]
 model_name = artifact["model_name"]
@@ -90,7 +93,12 @@ with col_form:
             options = sorted([str(x) for x in feature_source[col].dropna().unique().tolist()])
             default = options[0] if options else ""
             target = cc1 if i % 2 == 0 else cc2
-            cat_inputs[col] = target.selectbox(col, options=options, index=options.index(default) if default in options else 0)
+            cat_inputs[col] = target.selectbox(
+                col,
+                options=options,
+                index=options.index(default) if default in options else 0,
+                help=f"Select the {col} category."
+            )
 
         submitted = st.form_submit_button("Predict Price", type="primary", use_container_width=True)
 
