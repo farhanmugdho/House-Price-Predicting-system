@@ -13,7 +13,7 @@ It includes a **live web app (Streamlit)**, a **training/evaluation script**, an
 ## 🔗 Use the Project (Live)
 
 - **Deploy / use it online (free, 1-click):** https://share.streamlit.io/deploy?repository=farhanmugdho/House-Price-Predicting-system&branch=main&mainModule=app.py  
-  *(Sign in with GitHub on Streamlit Community Cloud, then click **Deploy**. After deploy you’ll get a public URL like `https://house-price-predicting-system.streamlit.app`.)*
+  *(Sign in with GitHub on Streamlit Community Cloud, then click **Deploy**. After deploy you will get a public URL like `https://house-price-predicting-system.streamlit.app`.)*
 
 - **Run locally (web app):**
   ```bash
@@ -28,7 +28,7 @@ It includes a **live web app (Streamlit)**, a **training/evaluation script**, an
 
 ## 📌 Project Overview
 
-Predicting house prices is an important real-estate problem. This project uses supervised machine learning regression models to estimate a house’s **SalePrice** from its features.
+Predicting house prices is an important real-estate problem. This project uses supervised machine learning regression models to estimate a house's **SalePrice** from its features.
 
 The project follows a complete ML workflow:
 1. Load the dataset
@@ -51,12 +51,13 @@ The project follows a complete ML workflow:
 - Saved model artifact for reuse (`models/best_model.pkl`)
 - EDA plots saved automatically (correlation heatmap, category distributions)
 - Handles categorical encoding consistently during training and prediction
+- "Retrain model" button in the app sidebar
 
 ---
 
 ## 🧠 Models Used
 
-| Model | Why it’s used |
+| Model | Why it's used |
 |---|---|
 | **Linear Regression** | Baseline regression model; simple and interpretable |
 | **Random Forest Regressor** | Ensemble model that captures non-linear patterns |
@@ -106,6 +107,8 @@ House-Price-Predicting-system/
 ├── requirements.txt                       # Python dependencies
 ├── README.md                              # Project documentation
 ├── .gitignore
+├── .streamlit/
+│   └── config.toml                        # Streamlit theme config
 ├── data/
 │   ├── HousePricePrediction.xlsx          # Dataset (sample included)
 │   └── make_dataset.py                    # Script to regenerate sample dataset
