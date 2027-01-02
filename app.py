@@ -63,6 +63,18 @@ if st.sidebar.button("Retrain model"):
     st.success("Model retrained. Reloading...")
     st.rerun()
 
+st.sidebar.divider()
+st.sidebar.header("About")
+st.sidebar.info(
+    "**House Price Prediction System**\n\n"
+    "A machine learning web app that estimates house sale prices from property features.\n\n"
+    "- **Models:** Linear Regression, Random Forest, SVR (best model selected by MAPE)\n"
+    "- **Stack:** Python, scikit-learn, Pandas, Streamlit\n"
+    "- **Features:** live prediction, model comparison, one-click retraining, EDA visuals\n"
+    "- **Author:** Farhan Intesar Mugdho\n"
+    "- **Source:** [GitHub repository](https://github.com/farhanmugdho/House-Price-Predicting-system)\n"
+)
+
 # Main layout
 col_form, col_info = st.columns([1.2, 1])
 
@@ -122,6 +134,30 @@ with col_info:
     st.subheader("Dataset preview")
     st.dataframe(df.head(20), use_container_width=True, hide_index=True)
     st.write(f"Rows: {len(df)}  |  Columns: {len(df.columns)}")
+
+    with st.expander("About this app", expanded=False):
+        st.markdown(
+            """
+**House Price Prediction System** is an end-to-end machine learning project that predicts house prices from property features.
+
+**What it does**
+- Trains and compares Linear Regression, Random Forest, and SVR models
+- Selects the best model automatically (lowest MAPE)
+- Serves live predictions through this Streamlit app
+
+**Inputs used**
+- Numeric: MSSubClass, LotArea, OverallCond, YearBuilt, YearRemodAdd, BsmtFinSF2, TotalBsmtSF
+- Categorical: MSZoning, LotConfig, BldgType, Exterior1st
+
+**Tech stack**
+- Python, Pandas, NumPy
+- scikit-learn, Joblib
+- Streamlit
+
+**Author:** Farhan Intesar Mugdho  
+**Repository:** https://github.com/farhanmugdho/House-Price-Predicting-system
+            """
+        )
 
     st.subheader("How it works")
     st.markdown(

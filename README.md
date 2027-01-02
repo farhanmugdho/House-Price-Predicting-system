@@ -1,21 +1,22 @@
-# 🏠 House Price Prediction System
+﻿# House Price Prediction System
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=farhanmugdho/House-Price-Predicting-system&branch=main&mainModule=app.py)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B.svg)](https://streamlit.io/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E.svg)](https://scikit-learn.org/)
 
-A machine learning project that predicts house prices based on property features such as zoning, lot area, building type, overall condition, construction year, and basement size.  
-It includes a **live web app (Streamlit)**, a **training/evaluation script**, and a **Jupyter notebook**.
+A machine learning project that predicts house prices based on property features such as zoning, lot area, building type, overall condition, construction year, and basement size.
+
+It includes a **live Streamlit web app**, a **training/evaluation script**, and a **Jupyter notebook** walkthrough.
 
 ---
 
-## 🔗 Use the Project (Live)
+## Use the Project
 
-- **Deploy / use it online (free, 1-click):** https://share.streamlit.io/deploy?repository=farhanmugdho/House-Price-Predicting-system&branch=main&mainModule=app.py  
-  *(Sign in with GitHub on Streamlit Community Cloud, then click **Deploy**. After deploy you will get a public URL like `https://house-price-predicting-system.streamlit.app`.)*
+- **Deploy / use online (1-click):** https://share.streamlit.io/deploy?repository=farhanmugdho/House-Price-Predicting-system&branch=main&mainModule=app.py  
+  *(Sign in with GitHub on Streamlit Community Cloud, then click **Deploy**. After deployment you’ll get a public URL such as `https://house-price-predicting-system.streamlit.app`.)*
 
-- **Run locally (web app):**
+- **Run the web app locally:**
   ```bash
   streamlit run app.py
   ```
@@ -26,15 +27,15 @@ It includes a **live web app (Streamlit)**, a **training/evaluation script**, an
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
-Predicting house prices is an important real-estate problem. This project uses supervised machine learning regression models to estimate a house's **SalePrice** from its features.
+Predicting house prices is an important real-estate problem. This project uses supervised machine learning regression models to estimate a house’s **SalePrice** from its features.
 
 The project follows a complete ML workflow:
 1. Load the dataset
 2. Explore and understand the data (EDA)
 3. Clean missing values
-4. Encode categorical variables (One-Hot Encoding)
+4. Encode categorical variables (one-hot encoding)
 5. Split data into training and validation sets
 6. Train and compare multiple regression models
 7. Evaluate using **MAPE / MAE / R²**
@@ -42,22 +43,23 @@ The project follows a complete ML workflow:
 
 ---
 
-## ✨ Features
+## Features
 
 - End-to-end ML pipeline (`main.py`)
 - Interactive **Streamlit web app** for live predictions (`app.py`)
+- Built-in **About** panel in the app with project details
 - Jupyter notebook version of the workflow (`House_Price_Prediction.ipynb`)
 - Automatic model training + best-model selection (lowest MAPE)
 - Saved model artifact for reuse (`models/best_model.pkl`)
 - EDA plots saved automatically (correlation heatmap, category distributions)
 - Handles categorical encoding consistently during training and prediction
-- "Retrain model" button in the app sidebar
+- “Retrain model” button in the app sidebar
 
 ---
 
-## 🧠 Models Used
+## Models Used
 
-| Model | Why it's used |
+| Model | Why it’s used |
 |---|---|
 | **Linear Regression** | Baseline regression model; simple and interpretable |
 | **Random Forest Regressor** | Ensemble model that captures non-linear patterns |
@@ -70,7 +72,7 @@ The project follows a complete ML workflow:
 
 ---
 
-## 📊 Dataset
+## Dataset
 
 The project expects: `data/HousePricePrediction.xlsx`
 
@@ -96,7 +98,7 @@ The project expects: `data/HousePricePrediction.xlsx`
 
 ---
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```text
 House-Price-Predicting-system/
@@ -121,7 +123,7 @@ House-Price-Predicting-system/
 
 ---
 
-## ⚙️ Installation
+## Installation
 
 ### 1. Clone the repository
 ```bash
@@ -145,7 +147,7 @@ pip install -r requirements.txt
 
 ---
 
-## ▶️ How to Run
+## How to Run
 
 ### A. Run the Live Web App (Recommended)
 ```bash
@@ -158,6 +160,7 @@ In the app you can:
 - Click **Predict Price**
 - See the estimated sale price
 - View model metrics and comparison
+- Open the **About** panel for project details
 - Retrain the model from the sidebar
 
 ### B. Train / Evaluate from Command Line
@@ -177,7 +180,7 @@ Open `House_Price_Prediction.ipynb` in Jupyter / VS Code / Google Colab and run 
 
 ---
 
-## 📈 Example Output (Sample Dataset Run)
+## Example Output (Sample Dataset Run)
 
 Model comparison (lower MAPE is better):
 
@@ -191,7 +194,7 @@ Model comparison (lower MAPE is better):
 
 ---
 
-## 🖼️ EDA Visualizations
+## EDA Visualizations
 
 The training script saves EDA plots to the `models/` folder:
 
@@ -206,7 +209,7 @@ The training script saves EDA plots to the `models/` folder:
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Python**
 - **Pandas, NumPy** — data handling
@@ -217,7 +220,7 @@ The training script saves EDA plots to the `models/` folder:
 
 ---
 
-## 🚀 Future Improvements
+## Future Improvements
 
 - Add feature scaling (especially helpful for SVR)
 - Hyperparameter tuning (GridSearchCV / RandomizedSearchCV)
@@ -228,13 +231,13 @@ The training script saves EDA plots to the `models/` folder:
 
 ---
 
-## 📚 Reference
+## Reference
 
 - GeeksforGeeks: *House Price Prediction using Machine Learning in Python* (Last Updated: 19 Jan, 2026)
 
 ---
 
-## 👤 Author
+## Author
 
 **Farhan Intesar Mugdho**  
 GitHub: https://github.com/farhanmugdho
