@@ -1,0 +1,524 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Price Prediction</title>
+  <meta name="description" content="Predict house prices using a machine learning model trained on housing data. Enter property details and get an instant estimate." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F8F7;
+      --bg-warm: #F2F7F5;
+      --ink: #182321;
+      --muted: #5F6F6B;
+      --line: #D7E3DE;
+      --brand: #1F6A5A;
+      --brand-dark: #185447;
+      --brand-pale: #E7F1EE;
+      --accent: #DCEFE9;
+      --white: #FFFFFF;
+      --shadow: 0 12px 30px rgba(24, 35, 33, 0.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(31,106,90,0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrap {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    header {
+      padding: 28px 0 10px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 14px;
+    }
+    .brand-mark .icon {
+      width: 32px;
+      height: 32px;
+      background: var(--brand);
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-mark .icon svg { width: 18px; height: 18px; display: block; }
+    h1 {
+      font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+      font-size: clamp(30px, 4.8vw, 48px);
+      line-height: 1.1;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      color: #14201D;
+    }
+    .lede { margin: 0; color: var(--muted); font-size: 17px; max-width: 640px; }
+    .header-note {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 10px;
+      max-width: 280px;
+    }
+    .header-note strong { color: var(--brand); display: block; margin-bottom: 2px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: 28px;
+      padding: 26px 0 48px;
+      align-items: start;
+    }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .card-body { padding: 28px; }
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--brand); margin: 0 0 6px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-label::after { content: ""; height: 1px; background: #D2E2DB; flex: 1; min-width: 20px; }
+    .section-title { font-family: 'Space Grotesk', 'DM Sans', sans-serif; font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+    .section-desc { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #2A3A37; margin-bottom: 6px; }
+    label .hint { font-weight: 400; color: #7A8A86; margin-left: 4px; }
+    input[type="number"], select {
+      width: 100%; height: 46px; padding: 0 14px; font: inherit; font-size: 15px; color: var(--ink);
+      background: #FBFCFC; border: 1px solid #C9D8D2; border-radius: 10px; outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s; min-width: 0;
+    }
+    input[type="number"]:hover, select:hover { border-color: #9FB8AE; }
+    input[type="number"]:focus, select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(31,106,90,0.10); background: #fff; }
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235F6F6B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; cursor: pointer;
+    }
+    .divider { grid-column: 1 / -1; height: 1px; background: #E3ECE9; margin: 6px 0 2px; }
+    .group-label { grid-column: 1 / -1; font-size: 13px; font-weight: 700; color: #344542; margin-top: 4px; display: flex; align-items: center; gap: 8px; }
+    .group-label svg { color: var(--brand); flex-shrink: 0; }
+    .actions { margin-top: 26px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      appearance: none; border: 0; background: var(--brand); color: #fff; font: inherit; font-size: 15px; font-weight: 700;
+      padding: 14px 28px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
+      transition: background-color 0.15s, transform 0.05s; min-width: 180px; justify-content: center;
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .btn-secondary {
+      appearance: none; border: 1px solid #C9D8D2; background: transparent; color: var(--muted); font: inherit;
+      font-size: 14px; font-weight: 600; padding: 12px 18px; border-radius: 10px; cursor: pointer;
+    }
+    .btn-secondary:hover { background: #F6FAF8; color: var(--ink); }
+    .actions-note { font-size: 13px; color: #7A8A86; }
+    .result { margin-top: 24px; padding: 22px 22px 20px; background: #F2F8F6; border: 1px solid #CFE2DA; border-radius: 14px; display: none; }
+    .result.show { display: block; }
+    .result-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4E7A70; margin: 0 0 6px; }
+    .result-value { font-family: 'Space Grotesk', 'DM Sans', sans-serif; font-size: clamp(32px, 5vw, 44px); font-weight: 700; color: #164D41; line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.01em; }
+    .result-meta { font-size: 13px; color: #5A716B; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .result-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 4px; height: 4px; background: #8FAAA2; border-radius: 50%; display: inline-block; }
+    .side { display: flex; flex-direction: column; gap: 20px; }
+    .side-card { padding: 22px; }
+    .side-card h3 { font-family: 'Space Grotesk', 'DM Sans', sans-serif; font-size: 16px; margin: 0 0 14px; letter-spacing: -0.01em; }
+    .about-text { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+    .about-text:last-child { margin-bottom: 0; }
+    .stat-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+    .stat-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E6ECEA; font-size: 14px; }
+    .stat-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .stat-list li:first-of-type { padding-top: 0; }
+    .stat-list .k { color: var(--muted); }
+    .stat-list .v { font-weight: 600; color: var(--ink); text-align: right; }
+    .stat-list .v.good { color: #1F6A5A; }
+    .pill { display: inline-block; padding: 5px 10px; background: var(--brand-pale); color: var(--brand); font-size: 12px; font-weight: 600; border-radius: 6px; margin: 0 6px 6px 0; }
+    .pills { margin-top: 10px; }
+    .how-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .how-list li { margin-bottom: 8px; padding-left: 4px; }
+    .how-list li:last-child { margin-bottom: 0; }
+    .how-list strong { color: #3A4A47; font-weight: 600; }
+    footer { padding: 10px 0 36px; color: #7A8A86; font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid #DCE6E2; margin-top: 8px; padding-top: 22px; }
+    footer a { color: var(--brand); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 980px) { .main { grid-template-columns: 1fr; } .side { order: -1; } }
+    @media (max-width: 640px) {
+      .wrap { width: min(1160px, calc(100% - 40px)); }
+      .form-grid { grid-template-columns: 1fr; gap: 16px; }
+      .card-body { padding: 22px; }
+      header { padding-top: 22px; }
+      .header-note { max-width: none; width: 100%; }
+      .btn-primary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand-mark">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+          </span>
+          <span>House Price Prediction</span>
+        </div>
+        <h1>Estimate a home's value.</h1>
+        <p class="lede">Enter a few property details and get an instant price estimate powered by a machine learning model.</p>
+      </div>
+      <div class="header-note">
+        <strong>Live estimate</strong>
+        Runs locally in your browser &mdash; no data is sent to a server.
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card">
+        <div class="card-body">
+          <p class="section-label">Property details</p>
+          <h2 class="section-title">Describe the property</h2>
+          <p class="section-desc">Fill in the fields below. Default values reflect a typical property from the training data.</p>
+
+          <form id="predict-form" novalidate>
+            <div class="form-grid">
+              <div class="group-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+                Size &amp; condition
+              </div>
+
+              <div class="field">
+                <label for="LotArea">Lot area <span class="hint">(sq ft)</span></label>
+                <input type="number" id="LotArea" name="LotArea" value="108612" min="0" step="100" required>
+              </div>
+              <div class="field">
+                <label for="TotalBsmtSF">Total basement area <span class="hint">(sq ft)</span></label>
+                <input type="number" id="TotalBsmtSF" name="TotalBsmtSF" value="3120" min="0" step="10" required>
+              </div>
+              <div class="field">
+                <label for="BsmtFinSF2">Finished basement (type 2) <span class="hint">(sq ft)</span></label>
+                <input type="number" id="BsmtFinSF2" name="BsmtFinSF2" value="0" min="0" step="10" required>
+              </div>
+              <div class="field">
+                <label for="OverallCond">Overall condition <span class="hint">(1&ndash;9)</span></label>
+                <input type="number" id="OverallCond" name="OverallCond" value="5" min="1" max="9" step="1" required>
+              </div>
+
+              <div class="divider"></div>
+              <div class="group-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                Age &amp; type
+              </div>
+
+              <div class="field">
+                <label for="YearBuilt">Year built</label>
+                <input type="number" id="YearBuilt" name="YearBuilt" value="1942" min="1800" max="2026" step="1" required>
+              </div>
+              <div class="field">
+                <label for="YearRemodAdd">Year remodeled</label>
+                <input type="number" id="YearRemodAdd" name="YearRemodAdd" value="1988" min="1800" max="2026" step="1" required>
+              </div>
+              <div class="field">
+                <label for="MSSubClass">Dwelling class <span class="hint">(MSSubClass)</span></label>
+                <select id="MSSubClass" name="MSSubClass">
+                  <option value="20">20 &mdash; 1-story (1946+)</option>
+                  <option value="30">30 &mdash; 1-story (older)</option>
+                  <option value="40">40 &mdash; 1-story w/ finished attic</option>
+                  <option value="45">45 &mdash; 1.5-story (unfinished)</option>
+                  <option value="50">50 &mdash; 1.5-story (finished)</option>
+                  <option value="60" selected>60 &mdash; 2-story (1946+)</option>
+                  <option value="70">70 &mdash; 2-story (older)</option>
+                  <option value="75">75 &mdash; 2.5-story</option>
+                  <option value="80">80 &mdash; Split/multi-level</option>
+                  <option value="85">85 &mdash; Split foyer</option>
+                  <option value="90">90 &mdash; Duplex</option>
+                  <option value="120">120 &mdash; 1-story PUD (1946+)</option>
+                  <option value="160">160 &mdash; 2-story PUD (1946+)</option>
+                  <option value="180">180 &mdash; PUD multilevel</option>
+                  <option value="190">190 &mdash; 2-family conversion</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="BldgType">Building type</label>
+                <select id="BldgType" name="BldgType">
+                  <option value="1Fam" selected>1Fam &mdash; Single-family detached</option>
+                  <option value="2fmCon">2fmCon &mdash; Two-family conversion</option>
+                  <option value="Duplex">Duplex</option>
+                  <option value="Twnhs">Twnhs &mdash; Townhouse (inside)</option>
+                  <option value="TwnhsE">TwnhsE &mdash; Townhouse (end unit)</option>
+                </select>
+              </div>
+
+              <div class="divider"></div>
+              <div class="group-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Location &amp; exterior
+              </div>
+
+              <div class="field">
+                <label for="MSZoning">Zoning classification</label>
+                <select id="MSZoning" name="MSZoning">
+                  <option value="RL" selected>RL &mdash; Residential Low Density</option>
+                  <option value="RM">RM &mdash; Residential Medium Density</option>
+                  <option value="RH">RH &mdash; Residential High Density</option>
+                  <option value="FV">FV &mdash; Floating Village Residential</option>
+                  <option value="C (all)">C (all) &mdash; Commercial</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="LotConfig">Lot configuration</label>
+                <select id="LotConfig" name="LotConfig">
+                  <option value="Inside" selected>Inside lot</option>
+                  <option value="Corner">Corner lot</option>
+                  <option value="CulDSac">Cul-de-sac</option>
+                  <option value="FR2">Frontage on 2 sides</option>
+                  <option value="FR3">Frontage on 3 sides</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="Exterior1st">Exterior covering</label>
+                <select id="Exterior1st" name="Exterior1st">
+                  <option value="AsbShng">AsbShng &mdash; Asbestos shingles</option>
+                  <option value="AsphShn">AsphShn &mdash; Asphalt shingles</option>
+                  <option value="BrkComm">BrkComm &mdash; Brick common</option>
+                  <option value="BrkFace">BrkFace &mdash; Brick face</option>
+                  <option value="CBlock" selected>CBlock &mdash; Cinder block</option>
+                  <option value="CemntBd">CemntBd &mdash; Cement board</option>
+                  <option value="HdBoard">HdBoard &mdash; Hard board</option>
+                  <option value="ImStucc">ImStucc &mdash; Imitation stucco</option>
+                  <option value="MetalSd">MetalSd &mdash; Metal siding</option>
+                  <option value="Plywood">Plywood</option>
+                  <option value="Stone">Stone</option>
+                  <option value="Stucco">Stucco</option>
+                  <option value="VinylSd">VinylSd &mdash; Vinyl siding</option>
+                  <option value="Wd Sdng">Wd Sdng &mdash; Wood siding</option>
+                  <option value="WdShing">WdShing &mdash; Wood shingles</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                <span>Predict price</span>
+              </button>
+              <button type="button" class="btn-secondary" id="reset-btn">Reset to defaults</button>
+              <span class="actions-note">Estimate updates on submit.</span>
+            </div>
+          </form>
+
+          <div class="result" id="result" aria-live="polite">
+            <p class="result-label">Estimated sale price</p>
+            <p class="result-value" id="result-value">$0</p>
+            <p class="result-meta">
+              <span><span class="dot" aria-hidden="true"></span>Model: Linear Regression</span>
+              <span><span class="dot" aria-hidden="true"></span>Based on training-data patterns</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="card side-card">
+          <h3>About this model</h3>
+          <p class="about-text">This estimator uses a <strong>Linear Regression</strong> model trained on housing data with 11 property features (7 numeric + 4 categorical, one-hot encoded).</p>
+          <ul class="stat-list">
+            <li><span class="k">Model</span><span class="v good">Linear Regression</span></li>
+            <li><span class="k">MAPE</span><span class="v">0.0639</span></li>
+            <li><span class="k">MAE</span><span class="v">$20,971</span></li>
+            <li><span class="k">R&sup2;</span><span class="v">0.946</span></li>
+            <li><span class="k">Features</span><span class="v">11 inputs</span></li>
+          </ul>
+          <div class="pills">
+            <span class="pill">Linear Regression</span>
+            <span class="pill">Random Forest</span>
+            <span class="pill">SVR</span>
+          </div>
+          <p class="about-text" style="margin-top:10px; font-size:13px;">Three models were compared; Linear Regression performed best (lowest MAPE) on the sample dataset.</p>
+        </div>
+
+        <div class="card side-card">
+          <h3>How it works</h3>
+          <ol class="how-list">
+            <li><strong>Enter details</strong> about the property (size, age, type, location).</li>
+            <li><strong>The model applies</strong> learned coefficients to each feature (including one-hot encoded categories).</li>
+            <li><strong>You get an estimate</strong> instantly in your browser.</li>
+          </ol>
+        </div>
+
+        <div class="card side-card">
+          <h3>Project</h3>
+          <p class="about-text">Built by <strong>Farhan Intesar Mugdho</strong> as an end-to-end ML project (training pipeline, Streamlit app, and this web demo).</p>
+          <p class="about-text" style="margin-bottom:0;">
+            <a href="https://github.com/farhanmugdho/House-Price-Predicting-system" target="_blank" rel="noopener" style="color:var(--brand); font-weight:600; text-decoration:none;">View source on GitHub &rarr;</a>
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 House Price Prediction &middot; Farhan Intesar Mugdho</span>
+      <span>Model: Linear Regression (scikit-learn) &middot; <a href="https://github.com/farhanmugdho/House-Price-Predicting-system" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </div>
+
+  <script>
+    // Model coefficients exported from models/best_model.pkl (Linear Regression)
+    const MODEL = {
+      intercept: -874965.2487297502,
+      numeric: {
+        MSSubClass: 0.7090858672771173,
+        LotArea: 1.4931478756401237,
+        OverallCond: 4776.380011641644,
+        YearBuilt: 281.07254035873285,
+        YearRemodAdd: 188.5696489889935,
+        BsmtFinSF2: -7.295419518513944,
+        TotalBsmtSF: 39.67917224390717
+      },
+      categorical: {
+        MSZoning: {
+          "C (all)": -21672.692402170054,
+          "FV": 3617.5595018037707,
+          "RH": 2542.933675827821,
+          "RL": 6054.130514248082,
+          "RM": 9458.068710259498
+        },
+        LotConfig: {
+          "Corner": 3471.1107625610157,
+          "CulDSac": 3358.62299255705,
+          "FR2": 274.9092876980318,
+          "FR3": -9789.438264231218,
+          "Inside": 2684.795221411886
+        },
+        BldgType: {
+          "1Fam": 12773.860855886187,
+          "2fmCon": 3874.1481652318575,
+          "Duplex": -6416.432488554114,
+          "Twnhs": -3055.606351998677,
+          "TwnhsE": -7175.970180574283
+        },
+        Exterior1st: {
+          "AsbShng": -4460.295647080783,
+          "AsphShn": 1561.3774929009887,
+          "BrkComm": 1197.906766923193,
+          "BrkFace": -2736.790133057377,
+          "CBlock": -1269.281369589372,
+          "CemntBd": -586.9383823981788,
+          "HdBoard": -480.1172161309532,
+          "ImStucc": -2310.2434368041945,
+          "MetalSd": 3540.2901670550646,
+          "Plywood": 2732.788435820009,
+          "Stone": 500.0134227832395,
+          "Stucco": 18.2970142558197,
+          "VinylSd": -984.8345008692075,
+          "Wd Sdng": 3546.2270225964908,
+          "WdShing": -268.3996364177849
+        }
+      }
+    };
+
+    const DEFAULTS = {
+      MSSubClass: "60",
+      LotArea: "108612",
+      OverallCond: "5",
+      YearBuilt: "1942",
+      YearRemodAdd: "1988",
+      BsmtFinSF2: "0",
+      TotalBsmtSF: "3120",
+      MSZoning: "RL",
+      LotConfig: "Inside",
+      BldgType: "1Fam",
+      Exterior1st: "CBlock"
+    };
+
+    function predict(data) {
+      let price = MODEL.intercept;
+      for (const [key, coef] of Object.entries(MODEL.numeric)) {
+        price += (Number(data[key]) || 0) * coef;
+      }
+      for (const [key, mapping] of Object.entries(MODEL.categorical)) {
+        const val = data[key];
+        if (Object.prototype.hasOwnProperty.call(mapping, val)) {
+          price += mapping[val];
+        }
+      }
+      return price;
+    }
+
+    function formatUSD(n) {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+    }
+
+    function readForm(form) {
+      const fd = new FormData(form);
+      const data = {};
+      for (const [k, v] of fd.entries()) data[k] = v;
+      return data;
+    }
+
+    const form = document.getElementById('predict-form');
+    const resultBox = document.getElementById('result');
+    const resultValue = document.getElementById('result-value');
+    const resetBtn = document.getElementById('reset-btn');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = readForm(form);
+      const price = predict(data);
+      resultValue.textContent = formatUSD(price);
+      resultBox.classList.add('show');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    resetBtn.addEventListener('click', function () {
+      for (const [k, v] of Object.entries(DEFAULTS)) {
+        const el = form.elements.namedItem(k);
+        if (el) el.value = v;
+      }
+      resultBox.classList.remove('show');
+    });
+
+    // Run an initial prediction so the page feels alive
+    window.addEventListener('DOMContentLoaded', function () {
+      const price = predict(DEFAULTS);
+      resultValue.textContent = formatUSD(price);
+      resultBox.classList.add('show');
+    });
+  </script>
+</body>
+</html>
