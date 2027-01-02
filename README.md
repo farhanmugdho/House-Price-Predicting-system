@@ -1,4 +1,4 @@
-﻿# House Price Prediction System
+# House Price Prediction System
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=farhanmugdho/House-Price-Predicting-system&branch=main&mainModule=app.py)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
